@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — FlareBook</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #f3f5f8; line-height: 1.7; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 64px; }
+    a { color: #e85d4a; }
+    .card { background: #181c23; border: 1px solid #2a303c; border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    .lang-btns { display: flex; gap: 8px; margin-bottom: 20px; }
+    .lang-btns button { background: #181c23; color: #f3f5f8; border: 1px solid #2a303c; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .lang-btns button.active { background: #e85d4a; border-color: #e85d4a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← FlareBook</a></p>
+    <div class="lang-btns">
+      <button data-lang="en" class="active" onclick="setLang('en')">EN</button>
+      <button data-lang="ko" onclick="setLang('ko')">한국어</button>
+      <button data-lang="es" onclick="setLang('es')">ES-MX</button>
+    </div>
+    <h1 id="title">Terms of Use</h1>
+    <div class="card" id="body">
+      <p><strong>Non-Medical Wellness Journal:</strong> FlareBook is a personal wellness log designed solely for informational record-keeping and statistical summarization. FlareBook is not a medical device and does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional for medical concerns.</p>
+      <p><strong>In-App Purchases &amp; Subscriptions:</strong> FlareBook offers a one-time Lifetime Pro purchase and an optional Annual Pro auto-renewable subscription (with a 3-day free trial where eligible). Payment is charged to your Apple ID account. Subscriptions auto-renew unless canceled at least 24 hours before the end of the current period in App Store Account Settings.</p>
+      <p><strong>Data Responsibility:</strong> Because data is stored locally on your device, please use the JSON Backup feature to preserve your records before erasing or switching devices.</p>
+      <p><strong>Contact:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>
+    </div>
+  </div>
+  <script>
+    const content = {
+      en: {
+        title: "Terms of Use",
+        html: `<p><strong>Non-Medical Wellness Journal:</strong> FlareBook is a personal wellness log designed solely for informational record-keeping and statistical summarization. FlareBook is not a medical device and does not provide medical advice, diagnosis, or treatment. Always consult a qualified healthcare professional for medical concerns.</p>
+        <p><strong>In-App Purchases &amp; Subscriptions:</strong> FlareBook offers a one-time Lifetime Pro purchase and an optional Annual Pro auto-renewable subscription (with a 3-day free trial where eligible). Payment is charged to your Apple ID account. Subscriptions auto-renew unless canceled at least 24 hours before the end of the current period in App Store Account Settings.</p>
+        <p><strong>Data Responsibility:</strong> Because data is stored locally on your device, please use the JSON Backup feature to preserve your records before erasing or switching devices.</p>
+        <p><strong>Contact:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>`
+      },
+      ko: {
+        title: "이용약관",
+        html: `<p><strong>비의료기기 개인 건강 일지:</strong> FlareBook은 개인 건강 기록 및 통계 요약을 위한 웰니스 일지 도구입니다. 의료기기가 아니며 의학적 진단, 치료 또는 조언을 제공하지 않습니다. 건강 관련 결정은 반드시 전문 의료진과 상담하세요.</p>
+        <p><strong>인앱 결제 및 구독:</strong> FlareBook은 1회성 평생 이용권과 선택형 연간 자동 갱신 구독(3일 무료 체험 포함)을 제공합니다. 결제는 Apple ID 계정으로 청구되며, 만료 24시간 전까지 해지하지 않으면 자동 갱신됩니다.</p>
+        <p><strong>데이터 백업:</strong> 데이터는 기기 내부에만 저장되므로 기기 변경 또는 초기화 전 JSON 백업 기능을 이용해 주세요.</p>
+        <p><strong>문의:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>`
+      },
+      es: {
+        title: "Términos de Uso",
+        html: `<p><strong>Diario de bienestar no médico:</strong> FlareBook es una herramienta informativa de registro personal y resumen estadístico. No es un dispositivo médico ni ofrece diagnóstico o tratamiento. Consulta siempre a un profesional de la salud.</p>
+        <p><strong>Compras y suscripciones:</strong> Ofrece compra única de por vida y suscripción anual renovable automáticamente (con prueba gratis de 3 días). Puedes cancelar en Configuración de tu cuenta de App Store al menos 24 horas antes del vencimiento.</p>
+        <p><strong>Contacto:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>`
+      }
+    };
+    function setLang(l) {
+      document.querySelectorAll('.lang-btns button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+      document.getElementById('title').textContent = content[l].title;
+      document.getElementById('body').innerHTML = content[l].html;
+    }
+  </script>
+</body>
+</html>

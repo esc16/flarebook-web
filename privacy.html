@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — FlareBook</title>
+  <style>
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #f3f5f8; line-height: 1.7; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 36px 20px 64px; }
+    a { color: #e85d4a; }
+    .card { background: #181c23; border: 1px solid #2a303c; border-radius: 14px; padding: 22px; margin-bottom: 18px; }
+    .lang-btns { display: flex; gap: 8px; margin-bottom: 20px; }
+    .lang-btns button { background: #181c23; color: #f3f5f8; border: 1px solid #2a303c; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .lang-btns button.active { background: #e85d4a; border-color: #e85d4a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p><a href="index.html">← FlareBook</a></p>
+    <div class="lang-btns">
+      <button data-lang="en" class="active" onclick="setLang('en')">EN</button>
+      <button data-lang="ko" onclick="setLang('ko')">한국어</button>
+      <button data-lang="es" onclick="setLang('es')">ES-MX</button>
+    </div>
+    <h1 id="title">Privacy Policy</h1>
+    <div class="card" id="body">
+      <p><strong>Effective Date:</strong> December 20, 2026</p>
+      <p>FlareBook is built with an offline-first architecture. We do not require an account, and we never upload your symptom entries, severity scores, triggers, or personal notes to any server or cloud database.</p>
+      <p><strong>On-Device Storage:</strong> All journal entries are stored locally on your device via Apple SwiftData. Optional Face ID / Touch ID lock uses Apple LocalAuthentication on your device.</p>
+      <p><strong>Exports &amp; Backups:</strong> PDF, CSV, and JSON backup files are generated locally and shared only when you explicitly initiate an export.</p>
+      <p><strong>Anonymous Diagnostics:</strong> FlareBook may collect anonymous crash reports and non-personal usage events (such as app open or export tapped) via Firebase Analytics &amp; Crashlytics. Symptom names, triggers, and notes are never logged.</p>
+      <p><strong>Contact:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>
+    </div>
+  </div>
+  <script>
+    const content = {
+      en: {
+        title: "Privacy Policy",
+        html: `<p><strong>Effective Date:</strong> December 20, 2026</p>
+        <p>FlareBook is built with an offline-first architecture. We do not require an account, and we never upload your symptom entries, severity scores, triggers, or personal notes to any server or cloud database.</p>
+        <p><strong>On-Device Storage:</strong> All journal entries are stored locally on your device via Apple SwiftData. Optional Face ID / Touch ID lock uses Apple LocalAuthentication on your device.</p>
+        <p><strong>Exports &amp; Backups:</strong> PDF, CSV, and JSON backup files are generated locally and shared only when you explicitly initiate an export.</p>
+        <p><strong>Anonymous Diagnostics:</strong> FlareBook may collect anonymous crash reports and non-personal usage events (such as app open or export tapped) via Firebase Analytics &amp; Crashlytics. Symptom names, triggers, and notes are never logged.</p>
+        <p><strong>Contact:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>`
+      },
+      ko: {
+        title: "개인정보 처리방침",
+        html: `<p><strong>시행일:</strong> 2026년 12월 20일</p>
+        <p>FlareBook은 오프라인 우선 아키텍처로 설계되었습니다. 회원 가입을 요구하지 않으며, 사용자가 기록한 증상명, 강도 점수, 트리거 및 개인 메모를 외부 서버나 클라우드로 절대 전송하지 않습니다.</p>
+        <p><strong>기기 내 저장:</strong> 모든 기록은 Apple SwiftData를 통해 사용자의 iPhone 내부에만 저장됩니다. Face ID / Touch ID 잠금 또한 기기 내부에서만 처리됩니다.</p>
+        <p><strong>내보내기 및 백업:</strong> PDF, CSV, JSON 백업 파일은 기기에서 생성되며 사용자가 직접 공유를 선택할 때만 외부로 전달됩니다.</p>
+        <p><strong>비식별 오류·이용 통계:</strong> 앱 안정성 개선을 위해 Firebase Analytics 및 Crashlytics로 비식별 충돌 로그와 단순 기능 이벤트(예: 앱 실행)만 수집할 수 있으며, 증상·메모 등 건강 정보는 절대 로깅하지 않습니다.</p>
+        <p><strong>문의:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>`
+      },
+      es: {
+        title: "Política de Privacidad",
+        html: `<p><strong>Fecha de vigencia:</strong> 20 de diciembre de 2026</p>
+        <p>FlareBook funciona sin conexión. No requiere cuenta y nunca sube tus síntomas, intensidades, detonantes ni notas personales a ningún servidor o nube.</p>
+        <p><strong>Almacenamiento local:</strong> Todos los registros se guardan únicamente en tu iPhone mediante Apple SwiftData.</p>
+        <p><strong>Exportaciones y respaldos:</strong> Los archivos PDF, CSV y JSON se generan localmente solo cuando tú decides exportarlos.</p>
+        <p><strong>Diagnósticos anónimos:</strong> Podemos recopilar informes anónimos de fallos mediante Firebase sin incluir jamás nombres de síntomas, detonantes o notas.</p>
+        <p><strong>Contacto:</strong> <a href="mailto:esc166@gmail.com">esc166@gmail.com</a></p>`
+      }
+    };
+    function setLang(l) {
+      document.querySelectorAll('.lang-btns button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+      document.getElementById('title').textContent = content[l].title;
+      document.getElementById('body').innerHTML = content[l].html;
+    }
+  </script>
+</body>
+</html>
